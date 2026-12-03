@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語ステップ｜JLPT N3–N2 學習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="seal">学</span><div><h1>日本語ステップ</h1><p>JLPT N3 – N2 學習站</p></div></div>
+  <nav id="tabs">
+    <button data-tab="vocab" class="active">單字卡</button>
+    <button data-tab="grammar">文法</button>
+    <button data-tab="reading">閱讀</button>
+    <button data-tab="quiz">測驗</button>
+  </nav>
+  <div class="levels" id="levels">
+    <button data-level="ALL" class="active">全部</button>
+    <button data-level="N3">N3</button>
+    <button data-level="N2">N2</button>
+  </div>
+</header>
+
+<main>
+  <!-- 單字卡 -->
+  <section id="vocab" class="panel active">
+    <div class="progress-line"><span id="vocab-count"></span><span id="vocab-known"></span></div>
+    <div class="card" id="flashcard" tabindex="0" aria-label="點擊翻面">
+      <div class="card-front"><span class="lv" id="fc-level"></span><div class="word" id="fc-word"></div><div class="hint">點擊或按空白鍵翻面</div></div>
+      <div class="card-back">
+        <div class="kana" id="fc-kana"></div>
+        <div class="meaning" id="fc-meaning"></div>
+        <div class="ex" id="fc-example"></div>
+        <div class="ex-zh" id="fc-example-zh"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="fc-prev">← 上一張</button>
+      <button id="fc-speak">🔊 發音</button>
+      <button id="fc-known" class="ghost">✓ 已記住</button>
+      <button id="fc-shuffle">⤮ 洗牌</button>
+      <button id="fc-next">下一張 →</button>
+    </div>
+  </section>
+
+  <!-- 文法 -->
+  <section id="grammar" class="panel">
+    <input id="grammar-search" type="search" placeholder="搜尋文法，例如：わけ、おかげ…">
+    <div id="grammar-list" class="grammar-list"></div>
+  </section>
+
+  <!-- 閱讀 -->
+  <section id="reading" class="panel">
+    <div id="reading-list"></div>
+  </section>
+
+  <!-- 測驗 -->
+  <section id="quiz" class="panel">
+    <div class="quiz-setup" id="quiz-setup">
+      <h2>隨機測驗</h2>
+      <p>從目前選擇的級數中出 10 題（單字意思 + 文法）。</p>
+      <button id="quiz-start" class="primary">開始測驗</button>
+      <p class="best" id="quiz-best"></p>
+    </div>
+    <div id="quiz-box" hidden>
+      <div class="progress-line"><span id="quiz-num"></span><span id="quiz-score"></span></div>
+      <div class="q" id="quiz-q"></div>
+      <div class="options" id="quiz-options"></div>
+      <div class="feedback" id="quiz-feedback"></div>
+      <button id="quiz-next" class="primary" hidden>下一題</button>
+    </div>
+  </section>
+</main>
+
+<footer>內容可在 <code>data.js</code> 中自行擴充 · 學習進度儲存在本機瀏覽器</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
